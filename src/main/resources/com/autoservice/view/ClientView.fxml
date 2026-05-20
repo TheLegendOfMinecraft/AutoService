@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.cell.*?>
+
+<VBox spacing="10" styleClass="content-pane"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.autoservice.controller.ClientController">
+    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+    <!-- Toolbar -->
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="🔍 Caută după nume, telefon, email..."
+                   styleClass="search-field" HBox.hgrow="ALWAYS"/>
+        <Button text="Caută" onAction="#search" styleClass="btn-primary"/>
+        <Button text="Resetează" onAction="#loadAll" styleClass="btn-secondary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="➕ Adaugă client" onAction="#showAddDialog" styleClass="btn-success"/>
+        <Button text="📤 Export CSV" onAction="#exportCsv" styleClass="btn-export"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="tableView" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colName" text="Nume" prefWidth="200"/>
+            <TableColumn fx:id="colPhone" text="Telefon" prefWidth="130"/>
+            <TableColumn fx:id="colEmail" text="Email" prefWidth="230"/>
+            <TableColumn fx:id="colActions" text="Acțiuni" prefWidth="160"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="countLabel" text="0 clienți" styleClass="count-label"/>
+</VBox>

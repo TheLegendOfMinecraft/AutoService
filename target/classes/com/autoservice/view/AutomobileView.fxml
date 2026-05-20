@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="10" styleClass="content-pane"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.autoservice.controller.AutomobileController">
+    <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <TextField fx:id="searchField" promptText="🔍 Caută după marcă, model, număr, client..."
+                   styleClass="search-field" HBox.hgrow="ALWAYS"/>
+        <Button text="Caută" onAction="#search" styleClass="btn-primary"/>
+        <Button text="Resetează" onAction="#loadAll" styleClass="btn-secondary"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button text="➕ Adaugă automobil" onAction="#showAddDialog" styleClass="btn-success"/>
+        <Button text="📤 Export CSV" onAction="#exportCsv" styleClass="btn-export"/>
+    </HBox>
+
+    <TableView fx:id="tableView" VBox.vgrow="ALWAYS" styleClass="data-table">
+        <columns>
+            <TableColumn fx:id="colId" text="ID" prefWidth="50"/>
+            <TableColumn fx:id="colBrand" text="Marcă" prefWidth="120"/>
+            <TableColumn fx:id="colModel" text="Model" prefWidth="120"/>
+            <TableColumn fx:id="colYear" text="An" prefWidth="60"/>
+            <TableColumn fx:id="colPlate" text="Număr" prefWidth="100"/>
+            <TableColumn fx:id="colClient" text="Proprietar" prefWidth="180"/>
+            <TableColumn fx:id="colActions" text="Acțiuni" prefWidth="160"/>
+        </columns>
+    </TableView>
+
+    <Label fx:id="countLabel" text="0 automobile" styleClass="count-label"/>
+</VBox>

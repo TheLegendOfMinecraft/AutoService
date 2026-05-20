@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox spacing="15" styleClass="content-pane"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.autoservice.controller.ReportController">
+    <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+
+    <Label text="📊 Rapoarte" styleClass="section-title"/>
+
+    <!-- Raport 1 -->
+    <VBox styleClass="report-card" spacing="8">
+        <Label text="📈 Raport 1 — Venituri per Client" styleClass="report-title"/>
+        <Label text="Afișează suma totală a reparațiilor finalizate pentru fiecare client." styleClass="report-desc"/>
+        <HBox spacing="10">
+            <Button text="Generează raport" onAction="#genReport1" styleClass="btn-primary"/>
+            <Button text="Export .TXT" onAction="#exportReport1Txt" styleClass="btn-export"/>
+            <Button text="Export .CSV" onAction="#exportReport1Csv" styleClass="btn-export"/>
+        </HBox>
+        <TableView fx:id="tableReport1" prefHeight="160" styleClass="data-table">
+            <columns>
+                <TableColumn fx:id="r1ColClient" text="Client" prefWidth="250"/>
+                <TableColumn fx:id="r1ColCount" text="Nr. Reparații" prefWidth="120"/>
+                <TableColumn fx:id="r1ColTotal" text="Total (MDL)" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <!-- Raport 2 -->
+    <VBox styleClass="report-card" spacing="8">
+        <Label text="⚠️ Raport 2 — Reparații Active" styleClass="report-title"/>
+        <Label text="Lista reparațiilor în așteptare sau în lucru." styleClass="report-desc"/>
+        <HBox spacing="10">
+            <Button text="Generează raport" onAction="#genReport2" styleClass="btn-primary"/>
+            <Button text="Export .TXT" onAction="#exportReport2Txt" styleClass="btn-export"/>
+        </HBox>
+        <TableView fx:id="tableReport2" prefHeight="160" styleClass="data-table">
+            <columns>
+                <TableColumn fx:id="r2ColClient" text="Client" prefWidth="160"/>
+                <TableColumn fx:id="r2ColAuto" text="Automobil" prefWidth="180"/>
+                <TableColumn fx:id="r2ColDesc" text="Descriere" prefWidth="200"/>
+                <TableColumn fx:id="r2ColStatus" text="Status" prefWidth="110"/>
+                <TableColumn fx:id="r2ColDate" text="Data" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+    <!-- Raport 3 -->
+    <VBox styleClass="report-card" spacing="8">
+        <Label text="📋 Raport 3 — Statistici Generale" styleClass="report-title"/>
+        <HBox spacing="10">
+            <Button text="Generează raport" onAction="#genReport3" styleClass="btn-primary"/>
+            <Button text="Export .TXT" onAction="#exportReport3Txt" styleClass="btn-export"/>
+        </HBox>
+        <HBox fx:id="statsBox" spacing="20" styleClass="stats-row"/>
+    </VBox>
+
+</VBox>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.autoservice.controller.MainController"
+        >
+
+    <top>
+        <VBox styleClass="header">
+            <Label text="🔧 AutoService Manager" styleClass="header-title"/>
+            <HBox spacing="10" alignment="CENTER">
+                <Button text="👥 Clienți" fx:id="btnClients" onAction="#showClients" styleClass="nav-btn, nav-active"/>
+                <Button text="🚗 Automobile" fx:id="btnAutos" onAction="#showAutos" styleClass="nav-btn"/>
+                <Button text="🛠 Reparații" fx:id="btnRepairs" onAction="#showRepairs" styleClass="nav-btn"/>
+                <Button text="📊 Rapoarte" fx:id="btnReports" onAction="#showReports" styleClass="nav-btn"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <StackPane fx:id="contentArea"/>
+    </center>
+
+    <bottom>
+        <HBox styleClass="status-bar" alignment="CENTER_LEFT" spacing="10">
+            <padding><Insets left="15" top="5" right="15" bottom="5"/></padding>
+            <Label fx:id="statusLabel" text="Gata" styleClass="status-text"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>
